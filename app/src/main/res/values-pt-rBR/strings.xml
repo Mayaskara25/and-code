@@ -1093,6 +1093,7 @@
     <string name="diagnostics_storage_environment">Ambientes Linux</string>
     <string name="diagnostics_storage_alpine">· Alpine</string>
     <string name="diagnostics_storage_debian">· Debian</string>
+    <string name="diagnostics_storage_build_caches">· Caches de build</string>
     <string name="diagnostics_storage_leftover">· Sobras da instalação</string>
     <string name="diagnostics_storage_workspace">Espaço de trabalho</string>
     <string name="diagnostics_storage_cache">Cache de downloads</string>
@@ -1106,6 +1107,13 @@
     <string name="diagnostics_storage_cache_cleared">Cache de downloads limpo</string>
     <string name="diagnostics_storage_cache_busy">Há uma instalação em andamento. Tente novamente quando ela terminar.</string>
     <string name="diagnostics_storage_cache_failed">Não foi possível limpar o cache de downloads</string>
+    <string name="diagnostics_storage_clear_builds">Limpar caches de build</string>
+    <string name="diagnostics_storage_clear_builds_title">Limpar os caches de build?</string>
+    <string name="diagnostics_storage_clear_builds_body">Isso remove %1$s de downloads e resultados de build que o Gradle, o npm, o pip e o Go guardam nos ambientes Linux. O próximo build baixa novamente o que precisar e, por isso, demora mais. Seus chats, projetos e logins continuam como estão.</string>
+    <string name="diagnostics_storage_builds_cleared">Caches de build limpos</string>
+    <string name="diagnostics_storage_builds_busy">Um agente, um terminal, um build ou uma instalação ainda está em execução. Tente novamente alguns minutos depois que terminar.</string>
+    <string name="diagnostics_storage_builds_in_use">Uma ferramenta de build ainda está com esses arquivos abertos. Execute ./gradlew --stop ou tente mais tarde.</string>
+    <string name="diagnostics_storage_builds_failed">Não foi possível limpar os caches de build</string>
     <string name="diagnostics_copy_button">Copiar diagnóstico</string>
 
     <!-- Session detail -->

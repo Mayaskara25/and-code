@@ -970,6 +970,7 @@
     <string name="diagnostics_storage_environment">Linux পরিবেশ</string>
     <string name="diagnostics_storage_alpine">· Alpine</string>
     <string name="diagnostics_storage_debian">· Debian</string>
+    <string name="diagnostics_storage_build_caches">· বিল্ড ক্যাশ</string>
     <string name="diagnostics_storage_leftover">· সেটআপের অবশিষ্ট ফাইল</string>
     <string name="diagnostics_storage_workspace">ওয়ার্কস্পেস</string>
     <string name="diagnostics_storage_cache">ডাউনলোড ক্যাশে</string>
@@ -983,6 +984,13 @@
     <string name="diagnostics_storage_cache_cleared">ডাউনলোড ক্যাশ মোছা হয়েছে</string>
     <string name="diagnostics_storage_cache_busy">একটি ইনস্টল চলছে। শেষ হলে আবার চেষ্টা করুন।</string>
     <string name="diagnostics_storage_cache_failed">ডাউনলোড ক্যাশ মোছা যায়নি</string>
+    <string name="diagnostics_storage_clear_builds">বিল্ড ক্যাশ মুছুন</string>
+    <string name="diagnostics_storage_clear_builds_title">বিল্ড ক্যাশ মুছবেন?</string>
+    <string name="diagnostics_storage_clear_builds_body">Gradle, npm, pip ও Go যে ডাউনলোড ও বিল্ডের ফলাফল Linux এনভায়রনমেন্টে রাখে, এটি তার %1$s মুছে ফেলবে। পরের বিল্ড যা দরকার তা আবার ডাউনলোড করবে, তাই বেশি সময় লাগবে। আপনার চ্যাট, প্রজেক্ট ও সাইন-ইন যেমন আছে তেমনই থাকবে।</string>
+    <string name="diagnostics_storage_builds_cleared">বিল্ড ক্যাশ মোছা হয়েছে</string>
+    <string name="diagnostics_storage_builds_busy">একটি এজেন্ট, টার্মিনাল, বিল্ড বা ইনস্টল এখনও চলছে। শেষ হওয়ার কয়েক মিনিট পরে আবার চেষ্টা করুন।</string>
+    <string name="diagnostics_storage_builds_in_use">একটি বিল্ড টুল এখনও এই ফাইলগুলো খোলা রেখেছে। ./gradlew --stop চালান, অথবা পরে আবার চেষ্টা করুন।</string>
+    <string name="diagnostics_storage_builds_failed">বিল্ড ক্যাশ মোছা যায়নি</string>
     <string name="diagnostics_copy_button">ডায়াগনস্টিকস কপি করুন</string>
     <string name="runtime_diagnostics_failed">লোকাল রানটাইম নির্ণয় করা যায়নি</string>
     <string name="runtime_update_check_failed">OpenCode আপডেট দেখা যায়নি</string>

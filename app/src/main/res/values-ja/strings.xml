@@ -1087,6 +1087,7 @@
     <string name="diagnostics_storage_environment">Linux環境</string>
     <string name="diagnostics_storage_alpine">・Alpine</string>
     <string name="diagnostics_storage_debian">・Debian</string>
+    <string name="diagnostics_storage_build_caches">・ビルドキャッシュ</string>
     <string name="diagnostics_storage_leftover">・セットアップの残りファイル</string>
     <string name="diagnostics_storage_workspace">ワークスペース</string>
     <string name="diagnostics_storage_cache">ダウンロードキャッシュ</string>
@@ -1100,6 +1101,13 @@
     <string name="diagnostics_storage_cache_cleared">ダウンロードキャッシュを消去しました</string>
     <string name="diagnostics_storage_cache_busy">インストール中です。終わってからもう一度お試しください。</string>
     <string name="diagnostics_storage_cache_failed">ダウンロードキャッシュを消去できませんでした</string>
+    <string name="diagnostics_storage_clear_builds">ビルドキャッシュを消去</string>
+    <string name="diagnostics_storage_clear_builds_title">ビルドキャッシュを消去しますか？</string>
+    <string name="diagnostics_storage_clear_builds_body">Gradle、npm、pip、GoがLinux環境に保存したダウンロードとビルド結果（%1$s）を削除します。次のビルドでは必要なものをもう一度ダウンロードするため、時間がかかります。チャット、プロジェクト、サインイン情報はそのまま残ります。</string>
+    <string name="diagnostics_storage_builds_cleared">ビルドキャッシュを消去しました</string>
+    <string name="diagnostics_storage_builds_busy">エージェント、ターミナル、ビルド、またはインストールが実行中です。終了から数分後にもう一度お試しください。</string>
+    <string name="diagnostics_storage_builds_in_use">ビルドツールがまだこれらのファイルを開いています。./gradlew --stop を実行するか、後でもう一度お試しください。</string>
+    <string name="diagnostics_storage_builds_failed">ビルドキャッシュを消去できませんでした</string>
     <string name="diagnostics_copy_button">診断情報をコピー</string>
 
     <!-- Session detail -->

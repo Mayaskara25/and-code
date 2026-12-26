@@ -93,6 +93,7 @@ import com.yugahashimoto.andcode.runtime.local.DefaultLocalRuntimeUpdateEngine
 import com.yugahashimoto.andcode.runtime.local.GitCloneRepository
 import com.yugahashimoto.andcode.runtime.local.GitCredentialHelper
 import com.yugahashimoto.andcode.runtime.local.GuestAdbServer
+import com.yugahashimoto.andcode.runtime.local.GuestBuildCaches
 import com.yugahashimoto.andcode.runtime.local.LocalOpenCodeAcpRuntime
 import com.yugahashimoto.andcode.runtime.local.LocalOpenCodeBackend
 import com.yugahashimoto.andcode.runtime.local.LocalProviderCredentialStore
@@ -445,6 +446,8 @@ class AndCodeApplication : Application() {
         // month-old ones once per app start, off the main thread.
         applicationScope.launch {
             runCatching { StaleAttachmentPruner.prune(File(runtimeDirectory, "workspace")) }
+            // What is left of build caches the user cleared, if the app was stopped halfway (#800).
+            runCatching { GuestBuildCaches.deleteRemoved(runtimeDirectory) }
             // Scratch entries proot leaves behind when one of its processes is killed (#800).
             runCatching { ProotTmpPruner.prune(File(runtimeDirectory, "proot-tmp")) }
             // Half-built environments of an install that was killed, often gigabytes each (#845).

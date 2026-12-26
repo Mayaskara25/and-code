@@ -288,7 +288,7 @@ JDKはバージョンによって挙動が異なる。
 arm64でAndroidアプリをビルドする場合の注意:
 
 - `android-build-setup --accept-licenses` を一度実行する。`$ANDROID_HOME/licenses/` へライセンスを配置し（Android SDK Licenseへの同意になるため、フラグ指定がなければ何もしない）、arm64ではSHA-256を検証した静的リンクのaarch64版 `aapt2`（Google公式はarm64 Linux版がなく動かない）を取得して `~/.gradle/gradle.properties` の `android.aapt2FromMavenOverride` に設定する。取得した `aapt2` はAGP 7.4.2・8.5.2で動作した報告があるが、AGP 9は未確認。
-- SDK約740MB・Gradleキャッシュ約3.7GBを消費する。クリーンビルドは5〜8分程度という報告があるが、プロジェクトの規模と端末で大きく変わる（下の表を参照）。
+- SDK約740MB・Gradleキャッシュ約3.7GBを消費する。Gradleなどのビルドキャッシュは、診断画面の「ビルドキャッシュを消去」で削除できる（次のビルドで再ダウンロードする）。クリーンビルドは5〜8分程度という報告があるが、プロジェクトの規模と端末で大きく変わる（下の表を参照）。
 - NDKのarm64 Linux版は存在しないため、C/C++を含むプロジェクトはPC/CIでビルドする。
 
 参考として、AndCode自体（`:app:assembleFdroidDebug`、82タスクすべてを実行）を端末上でビルドした時間を示す。

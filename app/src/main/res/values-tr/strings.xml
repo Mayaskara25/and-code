@@ -1086,6 +1086,7 @@
     <string name="diagnostics_storage_environment">Linux ortamları</string>
     <string name="diagnostics_storage_alpine">· Alpine</string>
     <string name="diagnostics_storage_debian">· Debian</string>
+    <string name="diagnostics_storage_build_caches">· Derleme önbellekleri</string>
     <string name="diagnostics_storage_leftover">· Kurulum artıkları</string>
     <string name="diagnostics_storage_workspace">Çalışma alanı</string>
     <string name="diagnostics_storage_cache">İndirme önbelleği</string>
@@ -1099,6 +1100,13 @@
     <string name="diagnostics_storage_cache_cleared">İndirme önbelleği temizlendi</string>
     <string name="diagnostics_storage_cache_busy">Bir kurulum sürüyor. Bittiğinde tekrar deneyin.</string>
     <string name="diagnostics_storage_cache_failed">İndirme önbelleği temizlenemedi</string>
+    <string name="diagnostics_storage_clear_builds">Derleme önbelleklerini temizle</string>
+    <string name="diagnostics_storage_clear_builds_title">Derleme önbellekleri temizlensin mi?</string>
+    <string name="diagnostics_storage_clear_builds_body">Bu işlem; Gradle, npm, pip ve Go’nun Linux ortamlarında sakladığı %1$s indirmeyi ve derleme sonucunu siler. Bir sonraki derleme gerekenleri yeniden indirir, bu yüzden daha uzun sürer. Sohbetleriniz, projeleriniz ve oturumlarınız olduğu gibi kalır.</string>
+    <string name="diagnostics_storage_builds_cleared">Derleme önbellekleri temizlendi</string>
+    <string name="diagnostics_storage_builds_busy">Bir ajan, terminal, derleme veya kurulum hâlâ etkin. Bittikten birkaç dakika sonra tekrar deneyin.</string>
+    <string name="diagnostics_storage_builds_in_use">Bir derleme aracı bu dosyaları hâlâ açık tutuyor. ./gradlew --stop komutunu çalıştırın veya daha sonra tekrar deneyin.</string>
+    <string name="diagnostics_storage_builds_failed">Derleme önbellekleri temizlenemedi</string>
     <string name="diagnostics_copy_button">Tanılamayı kopyala</string>
 
     <!-- Session detail -->

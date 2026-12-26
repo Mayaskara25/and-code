@@ -1093,6 +1093,7 @@
     <string name="diagnostics_storage_environment">Environnements Linux</string>
     <string name="diagnostics_storage_alpine">· Alpine</string>
     <string name="diagnostics_storage_debian">· Debian</string>
+    <string name="diagnostics_storage_build_caches">· Caches de compilation</string>
     <string name="diagnostics_storage_leftover">· Restes d’installation</string>
     <string name="diagnostics_storage_workspace">Espace de travail</string>
     <string name="diagnostics_storage_cache">Cache des téléchargements</string>
@@ -1106,6 +1107,13 @@
     <string name="diagnostics_storage_cache_cleared">Cache des téléchargements vidé</string>
     <string name="diagnostics_storage_cache_busy">Une installation est en cours. Réessayez quand elle sera terminée.</string>
     <string name="diagnostics_storage_cache_failed">Impossible de vider le cache des téléchargements</string>
+    <string name="diagnostics_storage_clear_builds">Vider les caches de compilation</string>
+    <string name="diagnostics_storage_clear_builds_title">Vider les caches de compilation ?</string>
+    <string name="diagnostics_storage_clear_builds_body">Cela supprime %1$s de téléchargements et de résultats de compilation que Gradle, npm, pip et Go conservent dans les environnements Linux. La prochaine compilation téléchargera de nouveau ce dont elle a besoin et prendra donc plus de temps. Vos conversations, vos projets et vos connexions restent inchangés.</string>
+    <string name="diagnostics_storage_builds_cleared">Caches de compilation vidés</string>
+    <string name="diagnostics_storage_builds_busy">Un agent, un terminal, une compilation ou une installation est en cours. Réessayez quelques minutes après la fin.</string>
+    <string name="diagnostics_storage_builds_in_use">Un outil de compilation utilise encore ces fichiers. Exécutez ./gradlew --stop ou réessayez plus tard.</string>
+    <string name="diagnostics_storage_builds_failed">Impossible de vider les caches de compilation</string>
     <string name="diagnostics_copy_button">Copier les diagnostics</string>
 
     <!-- Session detail -->
