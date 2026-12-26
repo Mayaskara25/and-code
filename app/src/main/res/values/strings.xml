@@ -1089,6 +1089,7 @@
     <string name="diagnostics_storage_environment">Linux environments</string>
     <string name="diagnostics_storage_alpine">· Alpine</string>
     <string name="diagnostics_storage_debian">· Debian</string>
+    <string name="diagnostics_storage_build_caches">· Build caches</string>
     <string name="diagnostics_storage_leftover">· Leftover setup files</string>
     <string name="diagnostics_storage_workspace">Workspace</string>
     <string name="diagnostics_storage_cache">Download cache</string>
@@ -1102,6 +1103,13 @@
     <string name="diagnostics_storage_cache_cleared">Download cache cleared</string>
     <string name="diagnostics_storage_cache_busy">An install is running. Try again when it finishes.</string>
     <string name="diagnostics_storage_cache_failed">Couldn\'t clear the download cache</string>
+    <string name="diagnostics_storage_clear_builds">Clear build caches</string>
+    <string name="diagnostics_storage_clear_builds_title">Clear the build caches?</string>
+    <string name="diagnostics_storage_clear_builds_body">This removes %1$s of downloads and build results that Gradle, npm, pip and Go keep in the Linux environments. The next build downloads what it needs again, so it takes longer. Your chats, projects and sign-ins stay as they are.</string>
+    <string name="diagnostics_storage_builds_cleared">Build caches cleared</string>
+    <string name="diagnostics_storage_builds_busy">An agent, a terminal, a build or an install is active. Try again a few minutes after it ends.</string>
+    <string name="diagnostics_storage_builds_in_use">A build tool still has these files open. Run ./gradlew --stop, or try again later.</string>
+    <string name="diagnostics_storage_builds_failed">Couldn\'t clear the build caches</string>
     <string name="diagnostics_copy_button">Copy Diagnostics</string>
 
     <!-- Session detail -->

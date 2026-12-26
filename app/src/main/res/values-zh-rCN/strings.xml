@@ -1075,6 +1075,7 @@
     <string name="diagnostics_storage_environment">Linux 环境</string>
     <string name="diagnostics_storage_alpine">· Alpine</string>
     <string name="diagnostics_storage_debian">· Debian</string>
+    <string name="diagnostics_storage_build_caches">· 构建缓存</string>
     <string name="diagnostics_storage_leftover">· 安装残留文件</string>
     <string name="diagnostics_storage_workspace">工作区</string>
     <string name="diagnostics_storage_cache">下载缓存</string>
@@ -1088,6 +1089,13 @@
     <string name="diagnostics_storage_cache_cleared">已清除下载缓存</string>
     <string name="diagnostics_storage_cache_busy">正在安装。请在安装完成后重试。</string>
     <string name="diagnostics_storage_cache_failed">无法清除下载缓存</string>
+    <string name="diagnostics_storage_clear_builds">清除构建缓存</string>
+    <string name="diagnostics_storage_clear_builds_title">要清除构建缓存吗？</string>
+    <string name="diagnostics_storage_clear_builds_body">这会删除 Gradle、npm、pip 和 Go 保存在 Linux 环境中的 %1$s 下载文件和构建结果。下次构建会重新下载所需内容，因此耗时更长。你的聊天、项目和登录信息保持不变。</string>
+    <string name="diagnostics_storage_builds_cleared">已清除构建缓存</string>
+    <string name="diagnostics_storage_builds_busy">仍有代理、终端、构建或安装在运行。请在结束几分钟后重试。</string>
+    <string name="diagnostics_storage_builds_in_use">构建工具仍打开着这些文件。请运行 ./gradlew --stop，或稍后重试。</string>
+    <string name="diagnostics_storage_builds_failed">无法清除构建缓存</string>
     <string name="diagnostics_copy_button">复制诊断信息</string>
 
     <!-- Session detail -->

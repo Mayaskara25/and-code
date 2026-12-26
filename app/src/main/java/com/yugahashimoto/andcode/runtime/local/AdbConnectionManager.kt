@@ -536,7 +536,7 @@ class AdbConnectionManager(
         /** Failed checks in a row that each look for a new port, then only every [SEARCH_EVERY]th does. */
         private const val EAGER_SEARCHES = 4
         private const val SEARCH_EVERY = 10
-        private const val ADB_LEASE_TAG = "adb"
+        internal const val ADB_LEASE_TAG = "adb"
         private const val LOOPBACK_HOST = "localhost"
     }
 }

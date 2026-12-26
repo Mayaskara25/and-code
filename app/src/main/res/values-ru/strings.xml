@@ -1102,6 +1102,7 @@
     <string name="diagnostics_storage_environment">Среды Linux</string>
     <string name="diagnostics_storage_alpine">· Alpine</string>
     <string name="diagnostics_storage_debian">· Debian</string>
+    <string name="diagnostics_storage_build_caches">· Кэши сборки</string>
     <string name="diagnostics_storage_leftover">· Остатки установки</string>
     <string name="diagnostics_storage_workspace">Рабочая область</string>
     <string name="diagnostics_storage_cache">Кэш загрузок</string>
@@ -1115,6 +1116,13 @@
     <string name="diagnostics_storage_cache_cleared">Кэш загрузок очищен</string>
     <string name="diagnostics_storage_cache_busy">Идёт установка. Повторите попытку, когда она завершится.</string>
     <string name="diagnostics_storage_cache_failed">Не удалось очистить кэш загрузок</string>
+    <string name="diagnostics_storage_clear_builds">Очистить кэши сборки</string>
+    <string name="diagnostics_storage_clear_builds_title">Очистить кэши сборки?</string>
+    <string name="diagnostics_storage_clear_builds_body">Будет удалено %1$s загрузок и результатов сборки, которые Gradle, npm, pip и Go хранят в средах Linux. Следующая сборка снова загрузит всё нужное и займёт больше времени. Чаты, проекты и данные для входа не изменятся.</string>
+    <string name="diagnostics_storage_builds_cleared">Кэши сборки очищены</string>
+    <string name="diagnostics_storage_builds_busy">Агент, терминал, сборка или установка ещё активны. Повторите попытку через несколько минут после завершения.</string>
+    <string name="diagnostics_storage_builds_in_use">Инструмент сборки ещё держит эти файлы открытыми. Выполните ./gradlew --stop или повторите попытку позже.</string>
+    <string name="diagnostics_storage_builds_failed">Не удалось очистить кэши сборки</string>
     <string name="diagnostics_copy_button">Копировать диагностику</string>
 
     <!-- Session detail -->

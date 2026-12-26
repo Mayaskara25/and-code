@@ -1093,6 +1093,7 @@
     <string name="diagnostics_storage_environment">Entornos Linux</string>
     <string name="diagnostics_storage_alpine">· Alpine</string>
     <string name="diagnostics_storage_debian">· Debian</string>
+    <string name="diagnostics_storage_build_caches">· Cachés de compilación</string>
     <string name="diagnostics_storage_leftover">· Restos de instalación</string>
     <string name="diagnostics_storage_workspace">Espacio de trabajo</string>
     <string name="diagnostics_storage_cache">Caché de descargas</string>
@@ -1106,6 +1107,13 @@
     <string name="diagnostics_storage_cache_cleared">Caché de descargas borrada</string>
     <string name="diagnostics_storage_cache_busy">Hay una instalación en curso. Vuelve a intentarlo cuando termine.</string>
     <string name="diagnostics_storage_cache_failed">No se pudo borrar la caché de descargas</string>
+    <string name="diagnostics_storage_clear_builds">Borrar cachés de compilación</string>
+    <string name="diagnostics_storage_clear_builds_title">¿Borrar las cachés de compilación?</string>
+    <string name="diagnostics_storage_clear_builds_body">Esto elimina %1$s de descargas y resultados de compilación que Gradle, npm, pip y Go guardan en los entornos Linux. La próxima compilación volverá a descargar lo que necesite, así que tardará más. Tus chats, proyectos e inicios de sesión no cambian.</string>
+    <string name="diagnostics_storage_builds_cleared">Cachés de compilación borradas</string>
+    <string name="diagnostics_storage_builds_busy">Hay un agente, un terminal, una compilación o una instalación en curso. Vuelve a intentarlo unos minutos después de que termine.</string>
+    <string name="diagnostics_storage_builds_in_use">Una herramienta de compilación aún tiene abiertos estos archivos. Ejecuta ./gradlew --stop o inténtalo más tarde.</string>
+    <string name="diagnostics_storage_builds_failed">No se pudieron borrar las cachés de compilación</string>
     <string name="diagnostics_copy_button">Copiar diagnóstico</string>
 
     <!-- Session detail -->

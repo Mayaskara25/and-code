@@ -1086,6 +1086,7 @@
     <string name="diagnostics_storage_environment">محیط‌های Linux</string>
     <string name="diagnostics_storage_alpine">· Alpine</string>
     <string name="diagnostics_storage_debian">· Debian</string>
+    <string name="diagnostics_storage_build_caches">· حافظهٔ موقت ساخت</string>
     <string name="diagnostics_storage_leftover">· فایل‌های باقی‌مانده از نصب</string>
     <string name="diagnostics_storage_workspace">فضای کاری</string>
     <string name="diagnostics_storage_cache">حافظهٔ پنهان دانلودها</string>
@@ -1099,6 +1100,13 @@
     <string name="diagnostics_storage_cache_cleared">حافظهٔ موقت دانلودها پاک شد</string>
     <string name="diagnostics_storage_cache_busy">نصبی در حال اجراست. پس از پایان آن دوباره امتحان کنید.</string>
     <string name="diagnostics_storage_cache_failed">پاک کردن حافظهٔ موقت دانلودها ممکن نشد</string>
+    <string name="diagnostics_storage_clear_builds">پاک کردن حافظهٔ موقت ساخت</string>
+    <string name="diagnostics_storage_clear_builds_title">حافظهٔ موقت ساخت پاک شود؟</string>
+    <string name="diagnostics_storage_clear_builds_body">این کار %1$s از دانلودها و نتایج ساخت را که Gradle، npm، pip و Go در محیط‌های Linux نگه می‌دارند حذف می‌کند. ساخت بعدی هرچه لازم دارد را دوباره دانلود می‌کند و برای همین بیشتر طول می‌کشد. گفتگوها، پروژه‌ها و ورودهای شما تغییری نمی‌کنند.</string>
+    <string name="diagnostics_storage_builds_cleared">حافظهٔ موقت ساخت پاک شد</string>
+    <string name="diagnostics_storage_builds_busy">یک عامل، ترمینال، ساخت یا نصب هنوز در حال اجراست. چند دقیقه پس از پایان آن دوباره امتحان کنید.</string>
+    <string name="diagnostics_storage_builds_in_use">یک ابزار ساخت هنوز این فایل‌ها را باز نگه داشته است. ‎./gradlew --stop را اجرا کنید یا بعداً دوباره امتحان کنید.</string>
+    <string name="diagnostics_storage_builds_failed">پاک کردن حافظهٔ موقت ساخت ممکن نشد</string>
     <string name="diagnostics_copy_button">کپی تشخیص‌ها</string>
 
     <!-- Session detail -->

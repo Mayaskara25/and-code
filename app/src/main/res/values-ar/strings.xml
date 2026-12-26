@@ -1120,6 +1120,7 @@
     <string name="diagnostics_storage_environment">بيئات Linux</string>
     <string name="diagnostics_storage_alpine">· Alpine</string>
     <string name="diagnostics_storage_debian">· Debian</string>
+    <string name="diagnostics_storage_build_caches">· ذاكرة البناء المؤقتة</string>
     <string name="diagnostics_storage_leftover">· ملفات إعداد متبقية</string>
     <string name="diagnostics_storage_workspace">مساحة العمل</string>
     <string name="diagnostics_storage_cache">ذاكرة التنزيلات المؤقتة</string>
@@ -1133,6 +1134,13 @@
     <string name="diagnostics_storage_cache_cleared">تم مسح ذاكرة التنزيلات المؤقتة</string>
     <string name="diagnostics_storage_cache_busy">يجري تثبيت الآن. حاول مرة أخرى عند انتهائه.</string>
     <string name="diagnostics_storage_cache_failed">تعذّر مسح ذاكرة التنزيلات المؤقتة</string>
+    <string name="diagnostics_storage_clear_builds">مسح ذاكرة البناء المؤقتة</string>
+    <string name="diagnostics_storage_clear_builds_title">هل تريد مسح ذاكرة البناء المؤقتة؟</string>
+    <string name="diagnostics_storage_clear_builds_body">سيؤدي هذا إلى حذف %1$s من التنزيلات ونتائج البناء التي يحتفظ بها Gradle وnpm وpip وGo في بيئات Linux. ستنزّل عملية البناء التالية ما تحتاج إليه مرة أخرى، لذلك ستستغرق وقتًا أطول. تبقى محادثاتك ومشاريعك وبيانات تسجيل الدخول كما هي.</string>
+    <string name="diagnostics_storage_builds_cleared">تم مسح ذاكرة البناء المؤقتة</string>
+    <string name="diagnostics_storage_builds_busy">لا يزال وكيل أو طرفية أو عملية بناء أو تثبيت قيد التشغيل. حاول مرة أخرى بعد بضع دقائق من الانتهاء.</string>
+    <string name="diagnostics_storage_builds_in_use">لا تزال أداة بناء تستخدم هذه الملفات. شغّل ‎./gradlew --stop أو حاول مرة أخرى لاحقًا.</string>
+    <string name="diagnostics_storage_builds_failed">تعذّر مسح ذاكرة البناء المؤقتة</string>
     <string name="diagnostics_copy_button">نسخ التشخيص</string>
 
     <!-- Session detail -->
