@@ -15,9 +15,10 @@ internal object GuestAdbLogPruner {
 
     /**
      * Deletes the large logs of every environment under [runtimeDirectory]; returns how many went. A
-     * `/tmp` that is a link, or is reached through one, is left alone: it may lead out of the guest.
+     * `/tmp` that is a link, or whose rootfs is one, is left alone: it may lead out of the guest.
      */
     fun prune(runtimeDirectory: File): Int =
+        // Resolved first, because Android may reach the app's own data folder through a link.
         File(runtimeDirectory, "environment").canonicalFile.listFiles().orEmpty()
             .map { rootfs -> File(rootfs, "tmp") }
             .filter { it.canonicalFile == it }

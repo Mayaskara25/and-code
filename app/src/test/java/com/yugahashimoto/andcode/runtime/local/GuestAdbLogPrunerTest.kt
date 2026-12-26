@@ -59,6 +59,17 @@ class GuestAdbLogPrunerTest {
     }
 
     @Test
+    fun `a data folder that is reached through a link is cleaned as usual`() {
+        val log = file("data/environment/rootfs/tmp/adb.0.log", bytes = 2L * 1024 * 1024)
+        val link = File(runtime.root, "link").toPath()
+        Files.createSymbolicLink(link, File(runtime.root, "data").toPath())
+
+        assertEquals(1, GuestAdbLogPruner.prune(link.toFile()))
+
+        assertFalse(log.exists())
+    }
+
+    @Test
     fun `nothing happens before an environment is installed`() {
         assertEquals(0, GuestAdbLogPruner.prune(runtime.root))
     }
