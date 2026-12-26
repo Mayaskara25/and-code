@@ -42,10 +42,12 @@ class ChatFlowE2ETest {
     @Test
     fun drawerOpenedRightAfterTheStartHasItsContent() {
         val activity = composeTestRule.activity
+        val settings = composeTestRule.onNodeWithText(activity.getString(R.string.nav_settings))
+        settings.assertDoesNotExist()
+
         composeTestRule.onNodeWithContentDescription(activity.getString(R.string.menu_description))
             .performClick()
 
-        composeTestRule.onNodeWithText(activity.getString(R.string.nav_settings))
-            .assertIsDisplayed()
+        settings.assertIsDisplayed()
     }
 }
