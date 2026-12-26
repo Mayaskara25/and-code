@@ -8,6 +8,7 @@ import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import java.io.File
 import java.io.RandomAccessFile
+import java.nio.file.Files
 
 class GuestAdbLogPrunerTest {
     @get:Rule
@@ -44,6 +45,17 @@ class GuestAdbLogPrunerTest {
 
         assertTrue(small.exists())
         assertTrue(others.all { it.exists() })
+    }
+
+    @Test
+    fun `a log behind a linked tmp stays`() {
+        val elsewhere = file("elsewhere/adb.0.log", bytes = 2L * 1024 * 1024)
+        val rootfs = File(runtime.root, "environment/rootfs").apply { mkdirs() }
+        Files.createSymbolicLink(File(rootfs, "tmp").toPath(), elsewhere.parentFile.toPath())
+
+        assertEquals(0, GuestAdbLogPruner.prune(runtime.root))
+
+        assertTrue(elsewhere.exists())
     }
 
     @Test

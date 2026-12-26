@@ -13,9 +13,14 @@ internal object GuestAdbLogPruner {
     private const val MAX_BYTES = 1024L * 1024
     private val logName = Regex("""adb\.\d+\.log""")
 
-    /** Deletes the large logs of every environment under [runtimeDirectory]; returns how many went. */
+    /**
+     * Deletes the large logs of every environment under [runtimeDirectory]; returns how many went. A
+     * `/tmp` that is a link, or is reached through one, is left alone: it may lead out of the guest.
+     */
     fun prune(runtimeDirectory: File): Int =
-        File(runtimeDirectory, "environment").listFiles().orEmpty()
-            .flatMap { rootfs -> File(rootfs, "tmp").listFiles().orEmpty().toList() }
+        File(runtimeDirectory, "environment").canonicalFile.listFiles().orEmpty()
+            .map { rootfs -> File(rootfs, "tmp") }
+            .filter { it.canonicalFile == it }
+            .flatMap { it.listFiles().orEmpty().toList() }
             .count { logName.matches(it.name) && it.isFile && it.length() > MAX_BYTES && it.delete() }
 }
