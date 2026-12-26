@@ -7,8 +7,8 @@ import java.util.UUID
 
 /**
  * The [DISPOSABLE_HOME_CACHES] of the Linux environments: what build tools can download or build
- * again (issue #800). One Android build fills them with more than a gigabyte, and otherwise they
- * only go when the environment is rebuilt.
+ * again (issue #800). One Android build fills them with more than a gigabyte, and otherwise AndCode
+ * only drops them when it rebuilds the environment.
  */
 internal object GuestBuildCaches {
     private const val REMOVED = "removed-build-caches"
