@@ -1,0 +1,21 @@
+package com.yugahashimoto.andcode.runtime.local
+
+import java.io.File
+
+/**
+ * Deletes adb's own log from the guests' `/tmp` once it has grown large (issue #800).
+ *
+ * Every adb server that a guest command starts appends to `/tmp/adb.<uid>.log`. adb never rotates that
+ * file and nothing else clears the folder, so one phone had collected 74 MB. A small log is kept,
+ * because it helps when wireless debugging does not connect.
+ */
+internal object GuestAdbLogPruner {
+    private const val MAX_BYTES = 1024L * 1024
+    private val logName = Regex("""adb\.\d+\.log""")
+
+    /** Deletes the large logs of every environment under [runtimeDirectory]; returns how many went. */
+    fun prune(runtimeDirectory: File): Int =
+        File(runtimeDirectory, "environment").listFiles().orEmpty()
+            .flatMap { rootfs -> File(rootfs, "tmp").listFiles().orEmpty().toList() }
+            .count { logName.matches(it.name) && it.isFile && it.length() > MAX_BYTES && it.delete() }
+}

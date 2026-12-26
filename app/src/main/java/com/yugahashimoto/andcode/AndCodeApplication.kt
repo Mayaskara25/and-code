@@ -92,6 +92,7 @@ import com.yugahashimoto.andcode.runtime.local.DebianPackageCachePruner
 import com.yugahashimoto.andcode.runtime.local.DefaultLocalRuntimeUpdateEngine
 import com.yugahashimoto.andcode.runtime.local.GitCloneRepository
 import com.yugahashimoto.andcode.runtime.local.GitCredentialHelper
+import com.yugahashimoto.andcode.runtime.local.GuestAdbLogPruner
 import com.yugahashimoto.andcode.runtime.local.GuestAdbServer
 import com.yugahashimoto.andcode.runtime.local.LocalOpenCodeAcpRuntime
 import com.yugahashimoto.andcode.runtime.local.LocalOpenCodeBackend
@@ -108,6 +109,7 @@ import com.yugahashimoto.andcode.runtime.local.LocalRuntimeServiceController
 import com.yugahashimoto.andcode.runtime.local.LocalRuntimeTarget
 import com.yugahashimoto.andcode.runtime.local.LocalRuntimeUpdater
 import com.yugahashimoto.andcode.runtime.local.LocalTerminalSessionFactory
+import com.yugahashimoto.andcode.runtime.local.LoopbackDevServerProbe
 import com.yugahashimoto.andcode.runtime.local.OrphanedRootfsPruner
 import com.yugahashimoto.andcode.runtime.local.ProjectActionRunner
 import com.yugahashimoto.andcode.runtime.local.ProotTmpPruner
@@ -447,6 +449,8 @@ class AndCodeApplication : Application() {
             runCatching { StaleAttachmentPruner.prune(File(runtimeDirectory, "workspace")) }
             // Scratch entries proot leaves behind when one of its processes is killed (#800).
             runCatching { ProotTmpPruner.prune(File(runtimeDirectory, "proot-tmp")) }
+            // adb's own log, which every start of an adb server adds to (#800).
+            runCatching { GuestAdbLogPruner.prune(runtimeDirectory) }
             // Half-built environments of an install that was killed, often gigabytes each (#845).
             runCatching { OrphanedRootfsPruner.prune(runtimeDirectory) }
             // Debian packages the environment no longer has, and what apt built from dropped lists (#800).
@@ -697,7 +701,11 @@ class AndCodeApplication : Application() {
         // A context of its own gives the search an NsdManager the ADB settings screen does not use.
         val adbPortFinder =
             AdbPortFinder { createPackageContext(packageName, 0).getSystemService(Context.NSD_SERVICE) as? NsdManager }
-        adbConnectionManager.startAutoReconnect(applicationScope, findPort = adbPortFinder::find)
+        adbConnectionManager.startAutoReconnect(
+            applicationScope,
+            isListening = LoopbackDevServerProbe()::isListening,
+            findPort = adbPortFinder::find,
+        )
         guestAdbServer =
             createGuestAdbServer(
                 applicationScope,

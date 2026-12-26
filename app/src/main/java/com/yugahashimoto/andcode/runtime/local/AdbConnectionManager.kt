@@ -435,10 +435,15 @@ class AdbConnectionManager(
      *
      * Android picks a new port when wireless debugging restarts, as after a reboot or a change of
      * network, so once the saved port fails [findPort], given that port, is asked for the current one.
+     *
+     * Every check and retry starts a PRoot and mostly an adb server too. After a failed one, neither
+     * is tried again until [isListening] says that something accepts connections on the saved port,
+     * so that leaving wireless debugging off does not cost thousands of adb server starts a day.
      */
     fun startAutoReconnect(
         scope: CoroutineScope,
         intervalMs: Long = DEFAULT_HEALTH_INTERVAL_MS,
+        isListening: suspend (port: Int) -> Boolean = { true },
         findPort: suspend (failedPort: Int) -> Int? = { null },
     ) {
         stopAutoReconnect()
@@ -450,7 +455,7 @@ class AdbConnectionManager(
                     // Looking for the port keeps the Wi-Fi radio busy, so do it less often once the
                     // first tries found nothing: wireless debugging is probably just off.
                     val search = findPort.takeIf { failures < EAGER_SEARCHES || failures % SEARCH_EVERY == 0 }
-                    if (ensureConnection(search)) failures = 0 else failures++
+                    if (ensureConnection(search, isListening.takeIf { failures > 0 })) failures = 0 else failures++
                 }
             }
     }
@@ -461,20 +466,25 @@ class AdbConnectionManager(
     }
 
     /** Returns false when there is a saved port and no connection. */
-    private suspend fun ensureConnection(findPort: (suspend (Int) -> Int?)?): Boolean {
+    private suspend fun ensureConnection(
+        findPort: (suspend (Int) -> Int?)?,
+        isListening: (suspend (Int) -> Boolean)?,
+    ): Boolean {
         if ((mutableState.value as? AdbConnectionState.Connected)?.observedSerial != null) {
             refreshExistingConnection()
             return true
         }
         val port = connectionStore.loadConnectedPort() ?: return true
-        if (checkConnection()) {
+        val worthTrying = isListening == null || isListening(port)
+        if (worthTrying && checkConnection()) {
             appServer()?.onLinkOk()
             return true
         }
         // The connection held by the app's server may be dead while adb still calls it connected,
         // so the retry below goes through a fresh server.
         withContext(Dispatchers.IO) { appServer()?.onLinkFailed() }
-        val reconnected = reconnectQuietly(port) || (findPort != null && followMovedPort(port, findPort))
+        val reconnected =
+            (worthTrying && reconnectQuietly(port)) || (findPort != null && followMovedPort(port, findPort))
         if (reconnected) appServer()?.onLinkOk()
         return reconnected
     }
