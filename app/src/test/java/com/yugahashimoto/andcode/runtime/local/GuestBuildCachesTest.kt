@@ -104,19 +104,19 @@ class GuestBuildCachesTest {
     }
 
     @Test
-    fun `clear also works without room for the folder to move the caches to`() {
+    fun `a cache that cannot be moved aside stays whole`() {
         val cached = file("$ALPINE/root/.gradle/caches/modules-2/a.jar")
-        // A file with that name keeps the folder from being created, as a full disk would.
-        file("cache/removed-build-caches")
+        // A file in place of the folder they are moved to makes the move fail.
+        file("cache")
 
-        assertEquals(ClearResult.CLEARED, clear())
+        assertEquals(ClearResult.INCOMPLETE, clear())
 
-        assertFalse(cached.exists())
+        assertTrue(cached.exists())
     }
 
     @Test
     fun `what a clear left when the app was stopped goes at the next start`() {
-        val left = file("cache/removed-build-caches/0/modules-2/a.jar")
+        val left = file("cache/removed-build-caches-0/modules-2/a.jar")
         val kept = listOf("cache/alpine.tar.gz", "$ALPINE/root/.gradle/caches/modules-2/b.jar").map(::file)
 
         assertTrue(GuestBuildCaches.deleteRemoved(runtime.root))

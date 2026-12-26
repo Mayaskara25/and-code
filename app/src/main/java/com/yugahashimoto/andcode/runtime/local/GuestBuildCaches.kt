@@ -11,7 +11,7 @@ import java.util.UUID
  * only go when the environment is rebuilt.
  */
 internal object GuestBuildCaches {
-    private const val REMOVED = "cache/removed-build-caches"
+    private const val REMOVED = "removed-build-caches"
 
     /**
      * The cache folders that exist under [runtimeDirectory]. One that is a link, or is reached
@@ -30,7 +30,8 @@ internal object GuestBuildCaches {
      * the background and an idle Gradle daemon do.
      *
      * The folders are moved aside first, so a build that starts meanwhile finds no cache instead of
-     * half of one. If the app is stopped before they are gone, [deleteRemoved] finishes at its next start.
+     * half of one. A folder that cannot be moved therefore stays. If the app is stopped before the
+     * others are gone, [deleteRemoved] finishes at its next start.
      */
     fun clear(
         runtimeDirectory: File,
@@ -55,17 +56,19 @@ internal object GuestBuildCaches {
 
     /** Deletes what [clear] moved aside. Returns true when nothing of it is left. */
     @Synchronized
-    fun deleteRemoved(runtimeDirectory: File): Boolean = deleteTreeWithoutFollowingLinks(File(runtimeDirectory, REMOVED))
+    fun deleteRemoved(runtimeDirectory: File): Boolean =
+        File(runtimeDirectory, "cache").listFiles().orEmpty()
+            .filter { it.name.startsWith(REMOVED) }
+            .map { deleteTreeWithoutFollowingLinks(it) }
+            .all { it }
 
     private fun moveAside(
         folders: List<File>,
         runtimeDirectory: File,
     ): Boolean {
-        val target = File(runtimeDirectory, REMOVED).apply { mkdirs() }
-        // A full disk may have no room for the target folder, and then a cache is deleted where it is.
-        return folders
-            .map { it.renameTo(File(target, UUID.randomUUID().toString())) || deleteTreeWithoutFollowingLinks(it) }
-            .all { it }
+        // Straight into the download cache, which is there already: a full disk may have no room for a new folder.
+        val target = File(runtimeDirectory, "cache").apply { mkdirs() }
+        return folders.map { it.renameTo(File(target, "$REMOVED-${UUID.randomUUID()}")) }.all { it }
     }
 
     /** Whether any process has a file in one of [folders] open. Android shows an app only its own processes. */
