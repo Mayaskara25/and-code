@@ -14,6 +14,7 @@ import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.currentTime
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -21,10 +22,22 @@ class RunningSpinnerTest {
     @Test
     fun `the ring moves one step at the time it said, and not before`() {
         for (now in 0L..2_000L) {
-            val pause = millisToNextSpinnerStep(now)
+            val pause = millisToSpinnerStep(now)
 
             assertEquals(spinnerStep(now), spinnerStep(now + pause - 1))
             assertEquals((spinnerStep(now) + 1) % 12, spinnerStep(now + pause))
+        }
+    }
+
+    @Test
+    fun `what waits for a step gets the first one that is far enough away`() {
+        for (now in 0L..160L) {
+            for (wait in 1L..400L) {
+                val pause = millisToSpinnerStep(now, wait)
+
+                assertEquals(0, (now + pause) % 80)
+                assertTrue("$pause ms after $now, asked for $wait", pause in wait until wait + 80)
+            }
         }
     }
 

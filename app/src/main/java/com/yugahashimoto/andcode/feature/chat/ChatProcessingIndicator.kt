@@ -14,6 +14,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameMillis
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.ClipOp
@@ -27,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import com.yugahashimoto.andcode.R
+import com.yugahashimoto.andcode.ui.components.millisToSpinnerStep
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 
@@ -88,17 +90,20 @@ internal fun ChatProcessingIndicator(
     LaunchedEffect(lifecycle, sessionId, start) {
         lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
             while (isActive) {
-                // The clock of the frames, so the dots change in a frame that the running ring asks for anyway.
-                val animationMs = SystemClock.uptimeMillis()
-                dotCount = processingDotCount(animationMs)
-                val untilDot = DOT_INTERVAL_MS - animationMs % DOT_INTERVAL_MS
-                val now = System.currentTimeMillis()
-                seconds = start?.let { processingSeconds(it, now) }
-                val untilSecond = 1_000L - (now - (start ?: now)).coerceAtLeast(0L) % 1_000L
-                val quietMs = sessionId?.let { readQuietDuration(it) }
-                quietSeconds = processingQuietSeconds(quietMs)
-                val untilQuietSecond = 1_000L - (quietMs ?: 0L) % 1_000L
-                delay(minOf(untilDot, untilSecond, untilQuietSecond))
+                val pause =
+                    withFrameMillis { frame ->
+                        dotCount = processingDotCount(frame)
+                        val untilDot = DOT_INTERVAL_MS - frame % DOT_INTERVAL_MS
+                        val now = System.currentTimeMillis()
+                        seconds = start?.let { processingSeconds(it, now) }
+                        val untilSecond = 1_000L - (now - (start ?: now)).coerceAtLeast(0L) % 1_000L
+                        val quietMs = sessionId?.let { readQuietDuration(it) }
+                        quietSeconds = processingQuietSeconds(quietMs)
+                        val untilQuietSecond = 1_000L - (quietMs ?: 0L) % 1_000L
+                        // The running ring needs a frame at each of its steps. What changes in that frame needs none of its own.
+                        millisToSpinnerStep(frame, minOf(untilDot, untilSecond, untilQuietSecond))
+                    }
+                delay(pause)
             }
         }
     }

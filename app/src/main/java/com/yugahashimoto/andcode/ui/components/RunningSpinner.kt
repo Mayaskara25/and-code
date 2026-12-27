@@ -39,7 +39,11 @@ private const val ARC_DEGREES = 270f
 /** The position of every [RunningSpinner] at the frame time [millis]. They share it, so they all move in the same frame. */
 internal fun spinnerStep(millis: Long): Int = (millis / STEP_MILLIS % STEPS).toInt()
 
-internal fun millisToNextSpinnerStep(millis: Long): Long = STEP_MILLIS - millis % STEP_MILLIS
+/** How long after the frame time [millis] the first step comes that is at least [wait] away. */
+internal fun millisToSpinnerStep(
+    millis: Long,
+    wait: Long = 1,
+): Long = (millis + wait + STEP_MILLIS - 1) / STEP_MILLIS * STEP_MILLIS - millis
 
 /** Calls [onStep] with every step when it is due, and asks for no other frame. */
 internal suspend fun turnSpinner(onStep: (Int) -> Unit) {
@@ -51,7 +55,7 @@ internal suspend fun turnSpinner(onStep: (Int) -> Unit) {
         val pause =
             withInfiniteAnimationFrameMillis { now ->
                 onStep(spinnerStep(now))
-                millisToNextSpinnerStep(now)
+                millisToSpinnerStep(now)
             }
         delay(pause)
     }
